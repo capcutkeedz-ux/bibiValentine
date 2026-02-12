@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Bibi ❤️</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(-45deg, #ff6b9d, #ffc3d1, #ff8fab, #ff4d6d);
+        background-size: 400% 400%;
+        animation: gradientBG 10s ease infinite;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+      }
+
+      @keyframes gradientBG {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .container {
+        width: 90%;
+        max-width: 700px;
+        backdrop-filter: blur(15px);
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 25px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+        transition: 0.5s ease;
+      }
+
+      h1 {
+        font-size: 40px;
+        margin-bottom: 20px;
+      }
+
+      p {
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      button {
+        padding: 14px 28px;
+        margin: 10px;
+        border-radius: 30px;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      #startBtn {
+        background: white;
+        color: #ff4d6d;
+      }
+
+      #yesBtn {
+        background: #00e676;
+        color: white;
+      }
+
+      #noBtn {
+        background: #ff1744;
+        color: white;
+        position: relative;
+      }
+
+      button:hover {
+        transform: scale(1.1);
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      /* Floating Hearts */
+      .heart {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background: white;
+        transform: rotate(45deg);
+        animation: float 6s linear infinite;
+        opacity: 0.6;
+      }
+
+      .heart::before,
+      .heart::after {
+        content: "";
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background: white;
+        border-radius: 50%;
+      }
+
+      .heart::before {
+        top: -7px;
+        left: 0;
+      }
+      .heart::after {
+        left: -7px;
+        top: 0;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0) rotate(45deg);
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(45deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container" id="card">
+      <h1>For My Bibi 💕</h1>
+
+      <div id="intro">
+        <button id="startBtn" onclick="startExperience()">Click Me ❤️</button>
+      </div>
+
+      <div id="content" class="hidden">
+        <p id="loveText">
+          Happy Valentine’s Day, my Bibi. <br /><br />
+          You’ve become such a beautiful part of my life not just in the big,
+          obvious ways, but in the quiet little moments too. Words can’t express
+          how much I love you. You’re my peace, my happiness, my everything.
+        </p>
+
+        <h2>Will you be mine forever? 💍</h2>
+
+        <button id="yesBtn" onclick="yesAnswer()">YES 💖</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 😏</button>
+      </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+      <source src="your-song.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      function startExperience() {
+        document.getElementById("intro").classList.add("hidden");
+        document.getElementById("content").classList.remove("hidden");
+        document.getElementById("bgMusic").play();
+      }
+
+      function moveNo() {
+        const button = document.getElementById("noBtn");
+        const x = Math.random() * 200 - 100;
+        const y = Math.random() * 200 - 100;
+        button.style.transform = `translate(${x}px, ${y}px)`;
+      }
+
+      function yesAnswer() {
+        document.getElementById("card").innerHTML = `
+        <h1>I Love You Forever, My Bibi ❤️</h1>
+        <p>You just made me the happiest person alive.
+        I promise to love you, protect you, and choose you every single day.</p>
+    `;
+      }
+
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "100vh";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+
+      setInterval(createHeart, 400);
+    </script>
+  </body>
+</html>
